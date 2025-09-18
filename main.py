@@ -31,7 +31,7 @@ def main():
     os.makedirs(output_dir, exist_ok=True)
 
     output_image_path = os.path.join(output_dir, f"watermarked_{os.path.basename(image_path)}")
-    apply_watermark(image_path, exif_date, output_image_path, font_size, color, position)
+    apply_watermark(image_path, str(exif_date), output_image_path, font_size, color, position)
     print(f"Watermarked image saved to: {output_image_path}")
 
 

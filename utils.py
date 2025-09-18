@@ -9,7 +9,7 @@ def get_exif_date(image_path):
         if piexif.ImageIFD.DateTime in exif_dict['0th']:
             datetime = exif_dict['0th'][piexif.ImageIFD.DateTime]
             return datetime.split()[0]  # 只取年月日部分
-        return None
+        return "No Date"  # 如果没有日期，返回默认值
     except Exception as e:
         print(f"Error reading EXIF data: {e}")
-        return None
+        return "No Date"  # 如果读取失败，返回默认值
